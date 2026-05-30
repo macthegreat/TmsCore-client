@@ -1,10 +1,12 @@
 import { Temporal } from "@js-temporal/polyfill";
+// Reusing the Student interface and type guard from student.model.ts
 export interface Student {
  id: string;
 name: string;
 enrollmentDate: Temporal.Instant;
 gpa?: number; // Optional undefined until the student receives a grade
 }
+
 // Type guard function to check if an unknown value is a Student
 export function isStudent(value: unknown): value is Student { 
 return (
@@ -14,6 +16,8 @@ typeof value === "object" && value !== null &&
 typeof (value as Record<string, unknown>).id === "string" &&
 typeof (value as Record<string, unknown>).name === "string" );
 }
+
+
 // Safe parsing function that validates the structure of the input before creating a Student object
 export function parseStudent(raw: unknown): Student { if (typeof raw !== "object" || raw === null) {
 throw new TypeError(
