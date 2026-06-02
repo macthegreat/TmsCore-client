@@ -28,4 +28,3 @@ export function calculateGrade(assessment: Assesment): number {
     }
 
 }
-    
